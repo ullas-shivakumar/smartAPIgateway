@@ -1,0 +1,17 @@
+version: '3.9'
+
+services:
+  mongoDB:
+    image: mongo:8.0.16-nanoserver-ltsc2022
+    container_name: RoutingDB
+    ports:
+      - "27017:27017"
+
+  redis:
+    image: redis:7
+    container_name: Cache
+    ports:
+      - "6379:6379"
+
+  
+  
