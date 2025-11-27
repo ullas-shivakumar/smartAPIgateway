@@ -22,7 +22,9 @@ func GatewayHandler(w http.ResponseWriter, req *http.Request) {
 	}
 
 	if route.Auth.Enabled {
-		if authCode := auth.Authorizer(req); authCode == false {
+		authResp , authErr := auth.Authorizer(req)
+		if authResp.OK == false {
+			log.Println("Authorization Error:",authErr)
 			http.Error(w, "Unauthorized", http.StatusUnauthorized)
 			return
 		}

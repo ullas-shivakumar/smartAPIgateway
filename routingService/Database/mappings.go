@@ -1,7 +1,7 @@
 package Database
 
 import (
-	Utils "routing/utils"
+	utils "routing/utils"
 )
 
 func GetDbConn() {
@@ -12,8 +12,8 @@ func GetRoutingData() {
 	// Once connection is successful, get all the routes form DB
 }
 
-func GetRoutingRule(method string, path string) (Utils.RouteConfig, error) {
+func GetRoutingRule(method string, path string) (utils.RouteConfig, error) {
 	//Change this to iterate over the List of Routes
-	emptyList := Utils.RouteConfig{}
+	emptyList := utils.RouteConfig{}
 	return emptyList, nil
 }
